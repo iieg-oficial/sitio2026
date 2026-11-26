@@ -4,7 +4,7 @@ x-ckan-build: &ckan-build
   context: ./ckan
   dockerfile: Dockerfile
   args:
-    CKAN_BASE_IMAGE: ckan/ckan-base:2.11.5
+    CKAN_BASE_IMAGE: ckan/ckan-base:2.11.7
 
 x-ckan-env: &ckan-env
   CKAN_SITE_URL: ${CKAN_SITE_URL:?CKAN_SITE_URL is required}
@@ -68,7 +68,7 @@ services:
     container_name: portal-nginx
     restart: unless-stopped
     ports:
-      - "${NGINX_PORT:?NGINX_PORT is required}:80"
+      - "${NGINX_PORT:?NGINX_PORT is 8080 required}:8080"
     environment:
       INTERNAL_SEO_SECRET: ${INTERNAL_SEO_SECRET:?INTERNAL_SEO_SECRET is required}
       ACERVO_UPSTREAM_URL: ${ACERVO_UPSTREAM_URL:?ACERVO_UPSTREAM_URL is required}
