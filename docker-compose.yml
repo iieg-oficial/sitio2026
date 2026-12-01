@@ -44,6 +44,10 @@ x-ckan-env: &ckan-env
   CKAN__AUTH__CREATE_DATASET_IF_NOT_IN_ORGANIZATION: "false"
   CKAN__AUTH__ANON_CREATE_DATASET: "false"
   CKAN__DATASETS_PER_PAGE: ${CKAN_DATASETS_PER_PAGE:-20}
+  CKAN__DATASTORE__WRITE_URL: "postgresql://datastore_default:${DATASTORE_RO_PASSWORD}@ckan-db:5432/datastore_default"
+  CKAN__DATASTORE__READ_URL: "postgresql://datastore_ro:${DATASTORE_RO_PASSWORD}@ckan-db:5432/datastore_default"
+  CKANEXT__XLOADER__API_TOKEN: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJ3VXpOdHZBSVQwVmJyaWpMU0dHWXNBRTFOUVZwNGZfZVdHb1Y0cjhuN1I4IiwiaWF0IjoxNzk1NTU2Njg1fQ.ow2gFMWcSW9mXzuvdv6DgHK6Me8BXOS8NbyZpWamIlo"
+
 
 services:
 
@@ -214,6 +218,23 @@ services:
     networks:
       - ckan_network
 
+
+  ckan-worker:
+    build: *ckan-build
+    container_name: portal-ckan-worker
+    restart: unless-stopped
+    depends_on:
+      ckan:
+        condition: service_healthy
+    environment: *ckan-env
+    volumes:
+      - ckan_storage:/var/lib/ckan
+      - ./ckan/src/ckanext-iieg-theme:/srv/app/src/ckanext-iieg-theme
+      - ./ckan/licenses.json:/srv/app/licenses.json
+    command: ckan -c /srv/app/ckan.ini jobs worker
+    networks:
+      - portal_network
+      - ckan_network
   api:
     build:
       context: ./api
