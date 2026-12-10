@@ -87,7 +87,7 @@ const Navbardinamic = () => {
   return (
     <div className="container-fluid bg-primary py-5">
       <div className="menu-wrapper grid grid-cols-2 xl:grid-cols-12 container mx-auto">
-        <Link to="/" className="lg:col-span-3 xl:col-span-2 content-center" onClick={handleLinkClick}>
+        <Link to="/" className="lg:col-span-3 xl:col-span-2 content-center" onClick={handleLinkClick} reloadDocument>
           <img src="/ico_IIEG_header.svg" alt="IIEG" className="h-12 w-auto" />
         </Link>
         

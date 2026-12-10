@@ -24,7 +24,7 @@ function Navbar() {
             <nav className="bg-white shadow-md sticky top-0 z-50">
                 <div className="container mx-auto px-4">
                     <div className="flex justify-between items-center h-16">
-                        <Link to="/" className="flex items-center space-x-3">
+                        <Link to="/" className="flex items-center space-x-3" reloadDocument>
                             <img src="/logo_iieg.svg" alt="IIEG" className="h-12 w-auto" />
                             <span className="font-bold text-lg text-gray-800">IIEG</span>
                         </Link>

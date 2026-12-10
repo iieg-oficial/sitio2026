@@ -21,7 +21,7 @@ x-ckan-env: &ckan-env
   CKAN_SYSADMIN_NAME: ${CKAN_SYSADMIN_NAME:?CKAN_SYSADMIN_NAME is required}
   CKAN_SYSADMIN_PASSWORD: ${CKAN_SYSADMIN_PASSWORD:?CKAN_SYSADMIN_PASSWORD is required}
   CKAN_SYSADMIN_EMAIL: ${CKAN_SYSADMIN_EMAIL:?CKAN_SYSADMIN_EMAIL is required}
-  CKAN__PLUGINS: envvars image_view text_view datatables_view datastore xloader activity s3filestore iieg_theme stats tracking
+  CKAN__PLUGINS: envvars image_view text_view activity s3filestore iieg_theme stats tracking
   CKAN__ROOT_PATH: /datos-abiertos/{{LANG}}
   CKAN___FAVICON: /images/iieg_logo-32x32.png
   CKAN___SITE_TITLE: "Datos Abiertos - IIEG"
