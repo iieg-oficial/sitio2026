@@ -81,6 +81,7 @@ export default function Banners() {
                                     <Link
                                         to={banner.link}
                                         className="button block font-base float-left bg-tertiary hover:bg-medio"
+                                        reloadDocument
                                     >
                                         {banner.boton}
                                     </Link>
