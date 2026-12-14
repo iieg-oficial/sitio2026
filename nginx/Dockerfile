@@ -2,7 +2,7 @@ FROM node:24.22.1-alpine AS web-builder
 WORKDIR /app
 
 COPY ./web/package*.json ./
-RUN npm install --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 
 ARG VITE_NODE_ENV=production
 ARG VITE_APP_ENV=production
@@ -36,7 +36,7 @@ FROM node:24.22.1-alpine AS admin-builder
 WORKDIR /app
 
 COPY ./admin/package*.json ./
-RUN npm install --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 
 ARG VITE_NODE_ENV=production
 ARG VITE_ADMIN_API_URL
