@@ -12,22 +12,22 @@ export default function Galeria({ images }) {
 
     return (
         <div className="galeria-imagenes">            
-            {images && images.length >= 3 ? (
+            {images?.length > 0 ? (
                 <>
                     <Swiper
                         style={{
                             "--swiper-navigation-color": "#fff",
                             "--swiper-pagination-color": "#fff",
                         }}
-                        loop={true}
+                        loop={images.length > 2}
                         spaceBetween={10}
-                        navigation={true}
-                        thumbs={{ swiper: thumbsSwiper }}
+                        navigation={images.length > 1}
+                        thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
                         modules={[FreeMode, Navigation, Thumbs]}
                         className="mySwiper2"
                     >
-                        {/* .slice(1) ignora la imagen en la posición 0 */}
-                        {images.slice(1).map((imagen) => (
+                        
+                        {images.map((imagen) => (
                             <SwiperSlide key={imagen.id}>
                                 <img src={imagen.url} alt={`Imagen ${imagen.id}`} />
                             </SwiperSlide>
@@ -36,16 +36,16 @@ export default function Galeria({ images }) {
 
                     <Swiper
                         onSwiper={setThumbsSwiper}
-                        loop={true}
+                        loop={images.length > 5}
                         spaceBetween={10}
-                        slidesPerView={Math.min(images.length - 1, 5)}
+                        slidesPerView={5}
                         freeMode={true}
                         watchSlidesProgress={true}
                         modules={[FreeMode, Navigation, Thumbs]}
                         className="mySwiper"
                     >
-                        {/* .slice(1) también aquí para que las miniaturas coincidan */}
-                        {images.slice(1).map((imagen) => (
+                        
+                        {images.map((imagen) => (
                             <SwiperSlide key={imagen.id}>
                                 <img 
                                     src={imagen.url} 

@@ -52,6 +52,12 @@
     position: initial;
   }
 
+.galeria-imagenes{
+  width: 100%;
+  min-height: auto;
+  margin: 0 auto;
+}
+
 @media (width >= 40rem) { }
 @media (width >= 48rem) { }
 @media (width >= 64rem) { 
@@ -77,6 +83,10 @@
       width: 1520px !important;
       bottom: 20% !important;
     }
+  }
+  .galeria-imagenes{
+    width: 1220px;
+    min-height: 620px;
   }
 }
 @media (width >= 120rem) { }
