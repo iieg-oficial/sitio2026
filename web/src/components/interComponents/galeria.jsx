@@ -12,17 +12,17 @@ export default function Galeria({ images }) {
 
     return (
         <div className="galeria-imagenes">            
-            {images && images.length >= 0 ? (
+            {images?.length > 0 ? (
                 <>
                     <Swiper
                         style={{
                             "--swiper-navigation-color": "#fff",
                             "--swiper-pagination-color": "#fff",
                         }}
-                        loop={true}
+                        loop={images.length > 2}
                         spaceBetween={10}
-                        navigation={true}
-                        thumbs={{ swiper: thumbsSwiper }}
+                        navigation={images.length > 1}
+                        thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
                         modules={[FreeMode, Navigation, Thumbs]}
                         className="mySwiper2"
                     >
@@ -36,9 +36,9 @@ export default function Galeria({ images }) {
 
                     <Swiper
                         onSwiper={setThumbsSwiper}
-                        loop={true}
+                        loop={images.length > 5}
                         spaceBetween={10}
-                        slidesPerView={Math.min(images.length - 1, 5)}
+                        slidesPerView={5}
                         freeMode={true}
                         watchSlidesProgress={true}
                         modules={[FreeMode, Navigation, Thumbs]}
