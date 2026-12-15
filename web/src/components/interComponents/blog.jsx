@@ -88,7 +88,7 @@ export default function Blog() {
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen />
                 )}
-                {singlePost.gallery_images && singlePost.gallery_images.length >= 3 && (
+                {singlePost.gallery_images && (
                     <section className='my-5'>
                         <h2 className='text-28 font-garet-extra text-primary text-center mb-4'>Galería de Imágenes</h2>
                         <Galeria images={singlePost.gallery_images} />
