@@ -26,8 +26,8 @@ export default function Galeria({ images }) {
                         modules={[FreeMode, Navigation, Thumbs]}
                         className="mySwiper2"
                     >
-                        {/* .slice(1) ignora la imagen en la posición 0 */}
-                        {images.slice(1).map((imagen) => (
+                        
+                        {images.map((imagen) => (
                             <SwiperSlide key={imagen.id}>
                                 <img src={imagen.url} alt={`Imagen ${imagen.id}`} />
                             </SwiperSlide>
@@ -44,8 +44,8 @@ export default function Galeria({ images }) {
                         modules={[FreeMode, Navigation, Thumbs]}
                         className="mySwiper"
                     >
-                        {/* .slice(1) también aquí para que las miniaturas coincidan */}
-                        {images.slice(1).map((imagen) => (
+                        
+                        {images.map((imagen) => (
                             <SwiperSlide key={imagen.id}>
                                 <img 
                                     src={imagen.url} 
