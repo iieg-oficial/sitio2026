@@ -1,5 +1,12 @@
 name: portal
 
+# Rotación de logs: evita que los logs de contenedores llenen el disco
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-ckan-build: &ckan-build
   context: ./ckan
   dockerfile: Dockerfile
@@ -48,6 +55,7 @@ x-ckan-env: &ckan-env
 services:
 
   nginx:
+    logging: *default-logging
     build:
       context: .
       dockerfile: ./nginx/Dockerfile
@@ -82,6 +90,7 @@ services:
         ipv4_address: ${NGINX_CONTAINER_IP:?NGINX_CONTAINER_IP is required}
 
   postgres:
+    logging: *default-logging
     image: postgres:18-alpine
     container_name: portal-postgres
     restart: unless-stopped
@@ -100,6 +109,7 @@ services:
       portal_network:
 
   redis:
+    logging: *default-logging
     image: redis:8-alpine
     container_name: portal-redis
     restart: unless-stopped
@@ -114,6 +124,7 @@ services:
       ckan_network:
 
   redis-api:
+    logging: *default-logging
     image: redis:8-alpine
     container_name: portal-redis-api
     restart: unless-stopped
@@ -129,6 +140,7 @@ services:
       - portal_network
 
   ckan-db:
+    logging: *default-logging
     image: postgres:16-alpine
     container_name: portal-ckan-db
     restart: unless-stopped
@@ -152,9 +164,13 @@ services:
       ckan_network:
 
   ckan-solr:
+    logging: *default-logging
     image: ckan/ckan-solr:2.11-solr9
     container_name: portal-ckan-solr
     restart: unless-stopped
+    environment:
+      # Solr registra cada consulta en nivel INFO (~100M líneas en 6 semanas); solo advertencias/errores
+      SOLR_LOG_LEVEL: WARN
     volumes:
       - ckan_solr_data:/var/solr
     healthcheck:
@@ -166,6 +182,7 @@ services:
       ckan_network:
 
   ckan:
+    logging: *default-logging
     build: *ckan-build
     container_name: portal-ckan
     restart: unless-stopped
@@ -194,6 +211,7 @@ services:
       ckan_network:
 
   ckan-tracking:
+    logging: *default-logging
     build: *ckan-build
     container_name: portal-ckan-tracking
     restart: unless-stopped
@@ -215,6 +233,7 @@ services:
       - ckan_network
 
   api:
+    logging: *default-logging
     build:
       context: ./api
       dockerfile: Dockerfile
